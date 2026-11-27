@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import {
   FiBox,
@@ -9,11 +10,14 @@ import {
   FiEdit2,
   FiExternalLink,
   FiPlus,
+  FiMenu,
   FiSearch,
   FiTag,
   FiTrash2,
   FiX,
 } from "react-icons/fi";
+
+const ProductOrderPanel = dynamic(() => import("./ProductOrderPanel"));
 
 type Category = { id:number; name:string; slug:string };
 type Item = {
@@ -54,6 +58,8 @@ export default function CatalogPage(){
   const [loading,setLoading]=useState(true);
   const [message,setMessage]=useState("");
   const [isRoot,setIsRoot]=useState(false);
+  const [canOrder,setCanOrder]=useState(false);
+  const [orderOpen,setOrderOpen]=useState(false);
   const [resetOpen,setResetOpen]=useState(false);
   const [resetConfirmation,setResetConfirmation]=useState("");
   const [resetting,setResetting]=useState(false);
@@ -96,7 +102,12 @@ export default function CatalogPage(){
     let mounted=true;
     fetch("/api/admin/auth/me",{cache:"no-store"})
       .then(async response=>response.ok?response.json():null)
-      .then(payload=>{if(mounted)setIsRoot(Array.isArray(payload?.data?.roles)&&payload.data.roles.includes("root"));})
+      .then(payload=>{
+        if(!mounted)return;
+        const root=Array.isArray(payload?.data?.roles)&&payload.data.roles.includes("root");
+        setIsRoot(root);
+        setCanOrder(root||(Array.isArray(payload?.data?.permissions)&&payload.data.permissions.includes("catalog.manage")));
+      })
       .catch(()=>{if(mounted)setIsRoot(false);});
     return()=>{mounted=false;};
   },[]);
@@ -189,6 +200,9 @@ export default function CatalogPage(){
       <div className="flex flex-wrap gap-2 lg:justify-end">
         {isRoot&&<button type="button" onClick={()=>{setResetOpen(true);setResetConfirmation("");}} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-red-300 bg-white px-4 text-sm font-semibold text-red-700 hover:bg-red-50"><FiTrash2 size={17}/>Borrar todas las fotos</button>}
 
+        {canOrder&&<button type="button" aria-expanded={orderOpen} disabled={orderOpen} onClick={()=>setOrderOpen(true)} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-semibold">
+          <FiMenu size={17}/>Ordenar productos
+        </button>}
         <Link
           href="/dashboard/catalogo/categorias"
           className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-sm font-semibold"
@@ -203,6 +217,8 @@ export default function CatalogPage(){
         </Link>
       </div>
     </header>
+
+    {orderOpen&&<ProductOrderPanel onClose={()=>setOrderOpen(false)}/>}
 
     <div className="space-y-3">
       <form onSubmit={submitSearch} className="flex flex-col gap-2 lg:flex-row">

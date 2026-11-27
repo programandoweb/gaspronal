@@ -57,7 +57,7 @@ async function getCatalog(category?: string, search?: string, page = 1) {
 
   const [productsResponse, categoriesResponse] = await Promise.all([
     fetch(`${backendUrl}/api/v1/catalog/public/items?${productParams.toString()}`, {
-      next: { revalidate: 300 },
+      ...(category ? { cache: "no-store" as const } : { next: { revalidate: 300 } }),
       headers: { Accept: "application/json" },
     }),
     fetch(`${backendUrl}/api/v1/catalog/public/home-category-images`, {

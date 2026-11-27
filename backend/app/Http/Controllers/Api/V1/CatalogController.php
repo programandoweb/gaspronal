@@ -44,8 +44,9 @@ class CatalogController extends Controller
                                 ->where('name', 'like', $like));
                     });
                 })
-                ->orderByDesc('created_at')
-                ->orderByDesc('id')
+                ->when($request->filled('category'),
+                    fn ($query) => $query->inCategoryOrder(),
+                    fn ($query) => $query->orderByDesc('created_at')->orderByDesc('id'))
                 ->paginate(min(max($request->integer('per_page', 24), 1), 48))
         );
     }
