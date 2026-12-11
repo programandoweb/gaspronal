@@ -2,7 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  output: "standalone",
+  // Vercel packages Next.js natively; Docker requires the standalone server.
+  output: process.env.VERCEL === "1" ? undefined : "standalone",
   images: {
     formats: ["image/avif", "image/webp"],
   },

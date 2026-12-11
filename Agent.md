@@ -782,3 +782,9 @@ Antes de afirmar la integración completa:
 
 No afirmar los puntos 5 a 11 si no se ejecutaron.
 
+## 28. Build frontend en Vercel y Docker
+
+- Next.js 16.3.3 utiliza la salida nativa cuando `VERCEL=1` para evitar el conflicto de empaquetado `next-server.js.nft.json`.
+- Fuera de Vercel se conserva `output: standalone`, requerido por `frontend/Dockerfile`.
+- No modificar rutas, metadata, fuentes ni contratos de API para resolver este error de empaquetado.
+- Validación pendiente: build real en Vercel sin caché y build Docker. La advertencia de descarga de fuente dinámica es independiente y queda pendiente de diagnóstico si persiste.
