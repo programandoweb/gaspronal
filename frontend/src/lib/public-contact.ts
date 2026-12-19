@@ -7,10 +7,12 @@ export const GASPRONAL_MEDELLIN_LOCATIONS = {
   sales: {
     title: "PUNTO DE VENTA EQUIPOS",
     address: "CRA 55 NO. 29D-29 LOCAL 101",
+    phones: ["3045527575", "3165251351"],
   },
   factory: {
     title: "FÁBRICA Y ADMINISTRACIÓN",
     address: "CALLE 30 NO. 55-91",
+    phones: ["3014464898"],
   },
   zone: "ZONA INDUSTRIAL DE BELÉN",
   city: "MEDELLÍN, ANTIOQUIA",

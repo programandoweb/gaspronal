@@ -460,6 +460,14 @@ export default async function HomePage() {
                 {GASPRONAL_MEDELLIN_LOCATIONS.zone}<br />
                 {GASPRONAL_MEDELLIN_LOCATIONS.city}
               </a>
+              <p className="mt-3 text-sm font-semibold leading-6 text-slate-700">
+                CONTACTO: {GASPRONAL_MEDELLIN_LOCATIONS.sales.phones.map((phone, index) => (
+                  <span key={phone}>
+                    {index > 0 && " - "}
+                    <a className="inline-block py-2 hover:text-[var(--brand)]" href={`tel:+57${phone}`}>{phone}</a>
+                  </span>
+                ))}
+              </p>
               <div className="mt-6 border-t border-slate-200 pt-6">
                 <h3 className="text-xl font-black text-[var(--steel)]">{GASPRONAL_MEDELLIN_LOCATIONS.factory.title}</h3>
                 <p className="mt-4 text-sm leading-6 text-slate-600">
@@ -467,10 +475,11 @@ export default async function HomePage() {
                   {GASPRONAL_MEDELLIN_LOCATIONS.zone}<br />
                   {GASPRONAL_MEDELLIN_LOCATIONS.city}
                 </p>
+                <p className="mt-3 text-sm font-semibold leading-6 text-slate-700">
+                  CONTACTO: <a className="inline-block py-2 hover:text-[var(--brand)]" href={`tel:+57${GASPRONAL_MEDELLIN_LOCATIONS.factory.phones[0]}`}>{GASPRONAL_MEDELLIN_LOCATIONS.factory.phones[0]}</a>
+                </p>
               </div>
               <div className="mt-6 space-y-2 text-sm font-semibold text-slate-700">
-                <a className="block hover:text-[var(--brand)]" href="tel:+573045527575">Ventas: 304 552 7575</a>
-                <a className="block hover:text-[var(--brand)]" href="tel:+573165251351">Servicio técnico: 316 525 1351</a>
                 <a className="block break-all hover:text-[var(--brand)]" href="mailto:servicioalcliente@gaspronal.com">
                   servicioalcliente@gaspronal.com
                 </a>
