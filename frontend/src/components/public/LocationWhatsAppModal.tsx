@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { MapPinned, MessageCircle, X } from "lucide-react";
-
-const MAP_LINK = "https://www.google.com/maps/search/?api=1&query=6.239973385551775%2C-75.57148302607125";
+import { GASPRONAL_MEDELLIN_LOCATIONS, GASPRONAL_MEDELLIN_MAP_HREF } from "@/lib/public-contact";
 
 function normalizeColombianMobile(value: string): string | null {
   const digits = value.replace(/[\s().-]/g, "").replace(/^\+/, "");
@@ -41,7 +40,7 @@ export default function LocationWhatsAppModal() {
       return;
     }
     setError("");
-    const message = "Hola, te comparto la ubicación de Gaspronal, sede Medellín (Carrera 45 No. 40-61): " + MAP_LINK;
+    const message = `Hola, te comparto la ubicación de Gaspronal, punto de venta equipos (${GASPRONAL_MEDELLIN_LOCATIONS.sales.address}, ${GASPRONAL_MEDELLIN_LOCATIONS.zone}, ${GASPRONAL_MEDELLIN_LOCATIONS.city}): ${GASPRONAL_MEDELLIN_MAP_HREF}`;
     const whatsappUrl = "https://wa.me/" + normalized + "?text=" + encodeURIComponent(message);
     // La plataforma WhatsApp requiere que el visitante confirme el envío.
     window.location.assign(whatsappUrl);
@@ -77,7 +76,7 @@ export default function LocationWhatsAppModal() {
             </div>
             <h2 id="location-whatsapp-title" className="mt-5 text-2xl font-black">Recibe nuestra ubicación por WhatsApp</h2>
             <p id="location-whatsapp-description" className="mt-3 text-sm leading-6 text-slate-600">
-              Escribe el número de WhatsApp al que deseas compartir la ubicación de Gaspronal en Medellín.
+              Escribe el número de WhatsApp al que deseas compartir la ubicación del punto de venta de equipos de Gaspronal en Medellín.
             </p>
             <form onSubmit={submit} className="mt-6">
               <label htmlFor="location-phone" className="block text-sm font-bold">Número de WhatsApp (Colombia)</label>
@@ -108,3 +107,4 @@ export default function LocationWhatsAppModal() {
     </>
   );
 }
+

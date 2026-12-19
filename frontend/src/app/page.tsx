@@ -10,7 +10,12 @@ import HomeHeroVariants, { type FullHeroSlide } from "@/components/public/HomeHe
 import HomeCategoryCard from "@/components/public/HomeCategoryCard";
 import LocationWhatsAppModal from "@/components/public/LocationWhatsAppModal";
 import PublicHeader from "@/components/public/PublicHeader";
-import { GASPRONAL_WHATSAPP_HREF } from "@/lib/public-contact";
+import {
+  GASPRONAL_MEDELLIN_LOCATIONS,
+  GASPRONAL_MEDELLIN_MAP_EMBED_SRC,
+  GASPRONAL_MEDELLIN_MAP_HREF,
+  GASPRONAL_WHATSAPP_HREF,
+} from "@/lib/public-contact";
 import {
   ArrowRight,
   Building2,
@@ -449,11 +454,20 @@ export default async function HomePage() {
           <div className="mt-8 grid w-full grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
             <article className="rounded-[2rem] border border-slate-200 bg-white p-7">
               <p className="text-xs font-black uppercase tracking-[0.16em] text-[var(--brand)]">Medellín, Antioquia</p>
-              <h3 className="mt-4 text-xl font-black text-[var(--steel)]">Sede Gaspronal</h3>
-              <p className="mt-4 text-sm leading-6 text-slate-600">
-                Carrera 45 No. 40-61<br />
-                Sector El Palo con Los Huesos
-              </p>
+              <h3 className="mt-4 text-xl font-black text-[var(--steel)]">{GASPRONAL_MEDELLIN_LOCATIONS.sales.title}</h3>
+              <a href={GASPRONAL_MEDELLIN_MAP_HREF} target="_blank" rel="noopener noreferrer" className="mt-4 block text-sm leading-6 text-slate-600 underline decoration-slate-300 underline-offset-4 hover:text-[var(--brand)]">
+                {GASPRONAL_MEDELLIN_LOCATIONS.sales.address}<br />
+                {GASPRONAL_MEDELLIN_LOCATIONS.zone}<br />
+                {GASPRONAL_MEDELLIN_LOCATIONS.city}
+              </a>
+              <div className="mt-6 border-t border-slate-200 pt-6">
+                <h3 className="text-xl font-black text-[var(--steel)]">{GASPRONAL_MEDELLIN_LOCATIONS.factory.title}</h3>
+                <p className="mt-4 text-sm leading-6 text-slate-600">
+                  {GASPRONAL_MEDELLIN_LOCATIONS.factory.address}<br />
+                  {GASPRONAL_MEDELLIN_LOCATIONS.zone}<br />
+                  {GASPRONAL_MEDELLIN_LOCATIONS.city}
+                </p>
+              </div>
               <div className="mt-6 space-y-2 text-sm font-semibold text-slate-700">
                 <a className="block hover:text-[var(--brand)]" href="tel:+573045527575">Ventas: 304 552 7575</a>
                 <a className="block hover:text-[var(--brand)]" href="tel:+573165251351">Servicio técnico: 316 525 1351</a>
@@ -479,8 +493,8 @@ export default async function HomePage() {
 
           <div className="mt-10 overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-sm">
             <iframe
-              title="Ubicación de Gaspronal en Medellín, Colombia"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.180140682964!2d-75.57148302607125!3d6.239973385551775!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e4428522e267895:0x83ac138558edcc90!2sGaspronal!5e0!3m2!1sen!2sco!4v1543250094397"
+              title="Ubicación del punto de venta de equipos Gaspronal en Medellín"
+              src={GASPRONAL_MEDELLIN_MAP_EMBED_SRC}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
@@ -488,8 +502,11 @@ export default async function HomePage() {
             />
             <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
               <div>
-                <h3 className="text-lg font-black text-[var(--steel)]">Encuéntranos en Medellín</h3>
-                <p className="mt-1 text-sm text-slate-600">Carrera 45 No. 40-61 · Sector El Palo con Los Huesos</p>
+                <h3 className="text-lg font-black text-[var(--steel)]">{GASPRONAL_MEDELLIN_LOCATIONS.sales.title}</h3>
+                <p className="mt-1 text-sm text-slate-600">{GASPRONAL_MEDELLIN_LOCATIONS.sales.address} · {GASPRONAL_MEDELLIN_LOCATIONS.zone} · {GASPRONAL_MEDELLIN_LOCATIONS.city}</p>
+                <a href={GASPRONAL_MEDELLIN_MAP_HREF} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[var(--brand)] hover:underline">
+                  Abrir en Google Maps <ArrowRight size={16} aria-hidden="true" />
+                </a>
               </div>
               <LocationWhatsAppModal />
             </div>
@@ -537,3 +554,4 @@ export default async function HomePage() {
     </main>
   );
 }
+
