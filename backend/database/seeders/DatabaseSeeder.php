@@ -14,7 +14,7 @@ class DatabaseSeeder extends Seeder
         $this->runOnce(GasproNotasSeeder::class);
         $this->runOnce(GoogleIndexedGasproNotasSeeder::class);
         $this->runOnce(LegacyProductsSeeder::class);
-        $this->runOnce(HideMarmitasCategorySeeder::class);
+        $this->runOnce(RestoreMarmitasCategorySeeder::class);
         $this->runOnce(LegacyServicesSeeder::class);
         $this->runOnce(GasproCmsServicesSeeder::class);
         $this->runOnce(ClaudioInstitutionalKnowledgeSeeder::class);

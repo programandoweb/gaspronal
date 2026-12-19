@@ -185,7 +185,7 @@ export default async function ProductsPage({
                       <ProductCardImage src={image} alt={product.name} compactMobile />
 
                       {product.category ? (
-                        <span className="absolute left-2 right-2 top-2 inline-flex max-w-[calc(100%-1rem)] items-center gap-1 rounded-full bg-white/95 px-2 py-1 text-[9px] font-black uppercase tracking-[0.02em] text-[var(--brand)] shadow-sm sm:left-4 sm:right-auto sm:top-4 sm:max-w-none sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-[11px] sm:tracking-[0.08em]">
+                        <span aria-hidden="true" className="hidden absolute left-2 right-2 top-2 max-w-[calc(100%-1rem)] items-center gap-1 rounded-full bg-white/95 px-2 py-1 text-[9px] font-black uppercase tracking-[0.02em] text-[var(--brand)] shadow-sm sm:left-4 sm:right-auto sm:top-4 sm:max-w-none sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-[11px] sm:tracking-[0.08em]">
                           <Tag size={12} className="hidden shrink-0 sm:block" />
                           <span className="min-w-0 truncate">{product.category.name}</span>
                         </span>
@@ -271,3 +271,4 @@ export default async function ProductsPage({
     </main>
   );
 }
+
