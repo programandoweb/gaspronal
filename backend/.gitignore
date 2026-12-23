@@ -10,3 +10,7 @@
 .env
 .phpunit.result.cache
 /.phpunit.cache
+
+# Private one-time synchronization snapshots, credentials and backups
+/storage/app/private/content-sync/
+/public/images/uploads/content-sync/
